@@ -1,0 +1,14 @@
+  <app-profile-component/>
+  <div class="header-actions" (mouseenter)="resetGoal()">
+
+  <app-action-button
+    icon="add"
+    label="Add new goal"
+    [component]="newGoal"
+  />
+  <app-action-button
+    icon="edit"
+    label="Edit profile"
+    [component]="editProfile"
+  />
+  </div>

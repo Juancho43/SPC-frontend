@@ -1,0 +1,42 @@
+.goal-form{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--background-color);
+  padding: 2rem;
+  border: 3px solid var(--primary-color);
+  border-radius: 8px;
+  box-shadow: 1px 4px 10px var(--on-primary-color);
+  width: 350px;
+  input, textarea{
+    padding: 1.5rem;
+
+    background: none;
+    border: none;
+    border-radius: 3px;
+    color:white;
+    box-shadow: 1px 3px 10px var(--primary-color);
+    &:focus{
+      outline: none;
+      background: var(--background-color-gradient);
+    }
+  }
+  button{
+    padding: 1rem;
+    background: var(--primary-color);
+    color: var(--on-primary-color);
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    box-shadow: 1px 3px 10px var(--on-primary-color);
+    cursor: pointer;
+    transition: background 0.3s ease;
+    &:hover{
+      background: var(--primary-color-dark);
+    }
+  }
+}
+.error-message{
+  color:red;
+  font-weight: bold;
+}

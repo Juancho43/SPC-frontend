@@ -1,0 +1,28 @@
+<form
+  class="goal-form"
+  [formGroup]="goalForm"
+  (ngSubmit)="onSubmit()"
+>
+  <legend>Goal Form</legend>
+  <label for="goalName">Goal Name:</label>
+  <input type="text" id="goalName" name="goalName" formControlName="title" />
+  <br /><br />
+  <label for="goalDescription">Description:</label>
+  <textarea id="goalDescription" name="goalDescription" formControlName="description"></textarea>
+  <br /><br />
+  <label for="cost"> Cost:</label>
+  <input type="number" id="cost" name="cost" formControlName="cost" />
+  @if (this.goalForm.get('cost')?.invalid && this.goalForm.get('cost')?.touched) {
+    <div class="error-message">
+      Cost must be a positive number between 1 and 100.
+    </div>
+  }
+
+  <button type="submit">
+    @if (goalToEdit()){
+      Update Goal
+    } @else {
+      Create Goal
+    }
+  </button>
+</form>

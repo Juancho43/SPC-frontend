@@ -1,0 +1,53 @@
+@let goal = this.goal();
+<mat-card
+  class="goal-card"
+  appearance="outlined"
+>
+  <mat-card-header>
+    <mat-card-title
+      class="goal-title"
+    >
+      {{goal.title}}
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <p>{{goal.description}}</p>
+    @if (goal.goals?.length! > 0) {
+      <p (click)="open()">Ver Sub metas</p>
+      @if (show()) {
+        @for (goal of goal.goals; track goal.id) {
+          <app-goal-component
+            [nested]="this.nested()+1"
+            [goal]="goal"
+          />
+        }
+      }
+    }
+
+  </mat-card-content>
+  <mat-card-footer class="goal-footer">
+    <mat-chip class="goal-state">{{goal.state}}</mat-chip>
+    <mat-chip class="goal-cost">Costo: {{goal.cost | number}}</mat-chip>
+  </mat-card-footer >
+  <mat-card-actions class="goal-actions" (mouseover)="select()">
+    @if (this.nested() < 2){
+      <app-action-button
+        icon="add"
+        label="Nueva Sub-Meta"
+        [component]="newGoal"
+      />
+    }
+    <app-action-button
+    icon="edit"
+    [component]="editGoal"
+    />
+    <app-action-button
+      icon="cancel"
+      [component]="cancelGoal"
+    />
+    <app-action-button
+      icon="check_circle"
+      [component]="completeGoal"
+    />
+  </mat-card-actions>
+</mat-card>

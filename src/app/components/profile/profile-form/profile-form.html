@@ -1,0 +1,21 @@
+<form
+  class="profile-form"
+  [formGroup]="profileForm"
+  (ngSubmit)="onSubmit()"
+>
+ <legend>Profile Form</legend>
+  <label for="name">Nickname:</label>
+  <input id="name" formControlName="name" type="text" />
+  @if (this.profileForm.get('name')?.invalid && this.profileForm.get('name')?.touched) {
+    <div class="error-message">
+      Debe escribir un nombre, de maximo 20 caracteres.
+    </div>
+  }
+    <button type="submit">
+    @if (profileToEdit()){
+      Update Profile
+    } @else {
+      Create Profile
+    }
+  </button>
+</form>

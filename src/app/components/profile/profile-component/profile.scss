@@ -1,0 +1,24 @@
+.profile{
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  .profile_header{
+    display: inherit;
+    flex-direction: row;
+    align-items: center;
+  }
+  .profile_image {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+  }
+  .profile_name {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+  }
+  .profile_confidence {
+    margin: 1rem;
+    font-size: 1.5rem;
+  }
+}
+

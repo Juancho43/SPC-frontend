@@ -1,0 +1,7 @@
+@if (!this.goalToEdit.isLoading()) {
+  @let goal = this.goalToEdit.value()!;
+  <app-goal-component-form
+    [goalToEdit]="goal"
+    (finalGoal)="complete($event)"
+  />
+}
