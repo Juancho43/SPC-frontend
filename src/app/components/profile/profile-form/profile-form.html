@@ -1,21 +1,23 @@
-<form
-  class="profile-form"
-  [formGroup]="profileForm"
-  (ngSubmit)="onSubmit()"
->
- <legend>Profile Form</legend>
-  <label for="name">Nickname:</label>
-  <input id="name" formControlName="name" type="text" />
-  @if (this.profileForm.get('name')?.invalid && this.profileForm.get('name')?.touched) {
+<form class="profile-form">
+  <legend>Formulario de perfil</legend>
+  <label for="name">Nombre:</label>
+  <input id="name" [field]="this.profileFormSignal.name" type="text" />
+  @if (this.profileFormSignal().invalid()) {
     <div class="error-message">
-      Debe escribir un nombre, de maximo 20 caracteres.
+      @for(error of this.profileFormSignal.name().errors(); track $index) {
+        <p>{{error.message!}}</p>
+      }
     </div>
   }
-    <button type="submit">
+  <button
+    type="submit"
+    (click)="this.finalProfile.emit(this.profile())"
+    [disabled]="this.profileFormSignal().invalid()"
+  >
     @if (profileToEdit()){
-      Update Profile
+      Actualizar Perfil
     } @else {
-      Create Profile
+      Crear Perfil
     }
   </button>
 </form>

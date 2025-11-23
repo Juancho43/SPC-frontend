@@ -1,11 +1,13 @@
-import {Component, effect, input, output} from '@angular/core';
+import {Component, effect, input, linkedSignal, output} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Goal} from '../../../services/goal/Goal';
+import {Field, form, max, maxLength, min, required} from '@angular/forms/signals';
 
 @Component({
   selector: 'app-goal-component-form',
   imports: [
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    Field
   ],
   templateUrl: './goal-form.html',
   styleUrl: './goal-form.scss',
@@ -13,42 +15,15 @@ import {Goal} from '../../../services/goal/Goal';
 export class GoalForm {
   readonly goalToEdit = input<Goal>();
   finalGoal = output<Goal>();
+  goal = linkedSignal(()=>this.goalToEdit() ?? {title: 'Ejemplo', cost: 1, description: 'Ejemplo...'} as Goal);
 
-  goalForm = new FormGroup({
-    title: new FormControl('', Validators.required),
-    description: new FormControl(''),
-    cost: new FormControl(0, [Validators.required, Validators.min(1), Validators.max(100)]),
+  goalSignalForm = form(this.goal, schemaPath =>{
+    required(schemaPath.cost, { message: 'El costo es obligatorio' })
+    required(schemaPath.title, { message: 'El título es obligatorio' })
+    required(schemaPath.description!, { message: 'La descripción es obligatoria' })
+    max(schemaPath.cost, 100, { message: 'El costo máximo es de 100' })
+    min(schemaPath.cost, 1, { message: 'El costo minimo es de 1' })
+
   })
 
-  constructor() {
-    effect(() => {
-      if(this.goalToEdit()) this.toForm();
-    });
-  }
-
-  onSubmit() {
-    if (this.goalForm.valid) {
-      this.finalGoal.emit(this.toGoalData());
-    }
-  }
-
-  private toForm(){
-    this.goalForm.setValue({
-      title: this.goalToEdit()?.title || '',
-      description: this.goalToEdit()?.description || '',
-      cost: this.goalToEdit()?.cost || 0,
-    });
-  }
-
-  private toGoalData(): Goal {
-    return {
-      id: this.goalToEdit()?.id || undefined,
-      profileId: this.goalToEdit()?.profileId! || undefined,
-      parentGoal: this.goalToEdit()?.parentGoal! || undefined,
-      title: this.goalForm.value.title || '',
-      description: this.goalForm.value.description || '',
-      cost: this.goalForm.value.cost || 0,
-      state: this.goalToEdit()?.state || 'PENDIENTE',
-    }
-  }
 }

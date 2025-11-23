@@ -1,28 +1,43 @@
-<form
-  class="goal-form"
-  [formGroup]="goalForm"
-  (ngSubmit)="onSubmit()"
->
-  <legend>Goal Form</legend>
-  <label for="goalName">Goal Name:</label>
-  <input type="text" id="goalName" name="goalName" formControlName="title" />
-  <br /><br />
-  <label for="goalDescription">Description:</label>
-  <textarea id="goalDescription" name="goalDescription" formControlName="description"></textarea>
-  <br /><br />
-  <label for="cost"> Cost:</label>
-  <input type="number" id="cost" name="cost" formControlName="cost" />
-  @if (this.goalForm.get('cost')?.invalid && this.goalForm.get('cost')?.touched) {
+<form class="goal-form">
+  <legend>Formulario de Meta</legend>
+  <label for="goalName">Nombre:</label>
+  <input type="text" id="goalName" [field]="this.goalSignalForm.title" />
+  @if (this.goalSignalForm.title().invalid()) {
     <div class="error-message">
-      Cost must be a positive number between 1 and 100.
+      @for (error of this.goalSignalForm.title().errors(); track $index){
+        <p>{{error.message!}}</p>
+      }
     </div>
   }
-
-  <button type="submit">
-    @if (goalToEdit()){
-      Update Goal
+  <br /><br />
+  <label for="goalDescription">Descripción:</label>
+  <textarea id="goalDescription" [field]="this.goalSignalForm.description!"></textarea>
+  @if (this.goalSignalForm.description!().invalid()) {
+    <div class="error-message">
+      @for (error of this.goalSignalForm.description!().errors(); track $index){
+        <p>{{error.message!}}</p>
+      }
+    </div>
+  }
+  <br /><br />
+  <label for="cost"> Costo Subjetivo:</label>
+  <input type="number" id="cost"  [field]="this.goalSignalForm.cost" />
+  @if (this.goalSignalForm.cost().invalid()) {
+    <div class="error-message">
+      @for (error of this.goalSignalForm.cost().errors(); track $index){
+        <p>{{error.message!}}</p>
+      }
+    </div>
+  }
+  <button
+    type="submit"
+    (click)="finalGoal.emit(this.goal())"
+    [disabled]="this.goalSignalForm().invalid()"
+  >
+    @if (goalToEdit()!){
+      Actualizar meta
     } @else {
-      Create Goal
+      Crear meta
     }
   </button>
 </form>
