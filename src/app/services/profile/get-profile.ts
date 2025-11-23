@@ -12,15 +12,9 @@ import {ErrorMessageNotification} from '../utils/error-message-notification';
 })
 export class GetProfile {
   private http = inject(HttpClient);
-  private localstorage = inject(Localstorage);
   private errorNotification = inject(ErrorMessageNotification);
-  getProfile() {
-    return this.http.get<Profile>(`${environment.apiUrl}/profile/get/id/${this.localstorage.get('profileId')}`).pipe(
-      catchError((error: HttpErrorResponse) => {
-        this.errorNotification.show(error)
-        return of();
-      })
-    );
+  getProfile(id: string) {
+    return this.http.get<Profile>(`${environment.apiUrl}/profile/get/id/${id}`).pipe();
   }
 
 }

@@ -12,6 +12,7 @@ import {Localstorage} from '../../../services/utils/localstorage';
   imports: [
     ProfileForm
   ],
+  standalone:true,
   templateUrl: './new-profile.component.html',
   styleUrl: './new-profile.component.scss',
 })
@@ -21,13 +22,17 @@ export class NewProfileComponent {
   private currentProfile = inject(CurrentProfile);
   private dialog = inject(Dialog);
   protected complete($event: Profile) {
-   this.service.execute({
-     name: $event.name,
-   }).subscribe(r =>{
-     this.localstorage.set('profileId', r.id!);
-     this.currentProfile.reload();
-     this.dialog.closeAll();
-   });
-  }
+    this.service.execute({
+      name: $event.name,
+    }).subscribe(r => {
+        this.localstorage.set('profileId', r.id!).subscribe();
+
+        this.dialog.closeAll();
+        this.currentProfile.reload();
+        console.log('New profile created with ID:', r.id)
+      }
+    );
+  };
 }
+
 

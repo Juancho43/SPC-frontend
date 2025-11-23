@@ -1,18 +1,24 @@
-<div class="content">
-@if (this.profile()?.id) {
-<header
-  class="header"
->
-  <app-header/>
-</header>
-  @for (goal of this.profile()!.goals!; track $index){
-    <app-goal-component
-      [goal]="goal"
-    />
-  }
-} @else {
-  <app-new-profile-component
-    class="center"
+@if (this.health.value()?.status != 'ok') {
+  <app-loader
+  (click)="this.reload()"
   />
+} @else{
+  <div class="content">
+    @if (this.profile()?.id) {
+      <header
+        class="header"
+      >
+        <app-header/>
+      </header>
+      @for (goal of this.profile()!.goals!; track $index){
+        <app-goal-component
+          [goal]="goal"
+        />
+      }
+    } @else {
+      <app-new-profile-component
+        class="center"
+      />
+    }
+  </div>
 }
-</div>

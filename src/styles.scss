@@ -1,9 +1,9 @@
 
 :root{
-  --primary-color: oklch(0.765 0.177 163.223);
+  --primary-color: oklch(0.783 0.162 98.133);
   --on-primary-color: oklch(100% 0.005 285.823);
   --background-color: oklch(14.1% 0.005 285.823);
-  --background-color-gradient:linear-gradient(to bottom right, rgba(6, 78, 59, 0.2), rgba(2, 44, 34, 0.2)) ;
+  --background-color-gradient:linear-gradient(to bottom right, rgba(78, 58, 6, 0.2), rgba(125, 122, 9, 0.2)) ;
 }
 *{
   box-sizing: border-box;
@@ -20,13 +20,14 @@ body{
   overflow-x: hidden;
 }
 .content{
+  width: 90dvw;
   display: grid;
   grid-template-rows: auto 1fr;
-  grid-template-columns: 100%;
   gap: 1rem;
   justify-items: center;
   font-family: Roboto, "Helvetica Neue", sans-serif;
   min-height: 100dvh;
+  padding: 1em;
 }
 
 @media (min-width: 600px) {
@@ -65,4 +66,13 @@ body{
 .center{
   grid-row: 2;
   grid-column: 2;
+}
+.dialog-backdrop{
+  display: flex;
+
+  background: var(--background-color-gradient);
+}
+
+form{
+  place-self: center;
 }

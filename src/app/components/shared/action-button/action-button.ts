@@ -18,6 +18,7 @@ export class ActionButton {
   readonly label = input<string>('');
   readonly component = input.required<ComponentType<any>>();
   dialog = inject(Dialog);
+
   open() {
     this.dialog.open(this.component());
   }

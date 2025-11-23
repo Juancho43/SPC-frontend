@@ -7,6 +7,8 @@ export interface Goal {
   profileId?: string;
   goals?: Goal[],
   parentGoal?: Goal,
+  earnedPoints?: number;
+  penaltyApplied?: number;
 }
 export interface CreateGoalRequest{
   name: string;

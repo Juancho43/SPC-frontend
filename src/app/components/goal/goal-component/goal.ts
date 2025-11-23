@@ -1,6 +1,6 @@
-import {Component, inject, input, signal} from '@angular/core';
+import {Component, computed, inject, input, signal} from '@angular/core';
 import {Goal} from '../../../services/goal/Goal';
-import {DecimalPipe} from '@angular/common';
+import {DecimalPipe, NgClass} from '@angular/common';
 import {
   MatCard,
   MatCardActions,
@@ -28,20 +28,49 @@ import {NewGoal} from '../new-goal/new-goal';
     MatChip,
     DecimalPipe,
     MatCardActions,
-    ActionButton
+    ActionButton,
+    NgClass
   ],
   templateUrl: './goal.html',
   styleUrl: './goal.scss',
 })
 export class GoalComponent {
+  private currentGoal = inject(CurrentGoal);
   readonly nested = input(0);
   readonly goal = input.required<Goal>();
-  private currentGoal = inject(CurrentGoal);
+  protected totalPoints = computed(() => {
+    const root = this.goal();
+    const sum = (g?: Goal): number => {
+      if (!g) return 0;
+      let total = g.earnedPoints ?? 0;
+      if (g.goals && g.goals.length) {
+        for (const child of g.goals) {
+          total += sum(child);
+        }
+      }
+      return total;
+    };
+    return sum(root);
+  })
+  protected lostPoints = computed(() => {
+    const root = this.goal();
+    const sum = (g?: Goal): number => {
+      if (!g) return 0;
+      let total = g.penaltyApplied ?? 0;
+      if (g.goals && g.goals.length) {
+        for (const child of g.goals) {
+          total += sum(child);
+        }
+      }
+      return total;
+    };
+    return sum(root);
+  });
+  show = signal(false);
   newGoal = NewGoal;
   completeGoal = CompleteGoalComponent;
   editGoal = EditGoal;
   cancelGoal = CancelGoalComponent;
-  show = signal(false);
   protected open() {
     this.show.set(!this.show());
   }
