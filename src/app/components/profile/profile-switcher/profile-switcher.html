@@ -1,0 +1,19 @@
+@if (!this.profiles.isLoading()) {
+  <div class="switcher">
+    @let profiles = this.profiles.value();
+    <ul>
+      @for(profile of profiles; track $index){
+        <li (click)="select(profile.id!)">{{profile.name}} - PC: {{profile.totalConfidence | number}}</li>
+      }
+      <li>
+
+        <app-action-button
+          label="Nuevo perfil"
+          icon="add"
+          [component]="newProfile"
+        />
+
+      </li>
+    </ul>
+  </div>
+}

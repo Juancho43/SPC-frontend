@@ -5,7 +5,6 @@ import {ErrorMessageNotification} from '../utils/error-message-notification';
 import {CreateProfileRequest, Profile} from './Profile';
 import {environment} from '../../../environments/environment';
 import {catchError, of, tap} from 'rxjs';
-import {Localstorage} from '../utils/localstorage';
 
 @Injectable({
   providedIn: 'root'

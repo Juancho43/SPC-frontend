@@ -1,10 +1,15 @@
-@let goal = this.goal();
+@let goal = this.goal().goal;
+@let goaleable = this.goal();
 <mat-card
+  (click)="select()"
+  matTooltip="Doble clic para ver detalles"
+  matTooltipClass="matTooltipClass"
+  (dblclick)="openFullComponent()"
   class="goal-card"
   appearance="outlined"
   [ngClass]="[
-    goal.state == 'COMPLETADA' ? 'completed-goal' : '',
-    goal.state == 'ABANDONADA' ? 'abandoned-goal' : '',
+    goaleable.state == 'COMPLETADA' ? 'completed-goal' : '',
+    goaleable.state == 'ABANDONADA' ? 'abandoned-goal' : '',
   ]"
 >
   <mat-card-header>
@@ -16,18 +21,18 @@
   </mat-card-header>
   <mat-card-content>
     <p>{{goal.description}}</p>
-    @if (goal.state == 'COMPLETADA')
+    @if (goaleable.state == 'COMPLETADA')
     {
     <br>
       <p>Puntos ganados: {{goal.earnedPoints}}</p>
       @if (goal.goals?.length! > 0) {
         <p>
           Puntos totales:
-          {{this.totalPoints()}}
+          {{ this.totalPoints()}}
         </p>
       }
     }
-    @if (goal.state == 'ABANDONADA')
+    @if (goaleable.state == 'ABANDONADA')
     {
     <br>
       <p>Puntos perdidos: {{goal.penaltyApplied}}</p>
@@ -41,30 +46,25 @@
     @if (goal.goals?.length! > 0) {
       <br>
       <p (click)="open()">Ver Sub metas</p>
-      @if (show()) {
-        @for (goal of goal.goals; track goal.id) {
-          <app-goal-component
-            [nested]="this.nested()+1"
-            [goal]="goal"
-          />
-        }
-      }
     }
 
   </mat-card-content>
   <mat-card-footer class="goal-footer">
+    <mat-chip>
+      {{goaleable.type}}
+    </mat-chip>
     <mat-chip class="goal-state">
-      {{goal.state}}
+      {{goaleable.state}}
     </mat-chip>
     <mat-chip class="goal-cost">Costo: {{goal.cost | number}}</mat-chip>
   </mat-card-footer >
-  @if (goal.state == 'PENDIENTE') {
-    <mat-card-actions class="goal-actions" (mouseover)="select()">
+  @if (goaleable.state == 'PENDIENTE') {
+    <mat-card-actions class="goal-actions" >
       @if (this.nested() < 2){
         <app-action-button
           icon="add"
-          label="Nueva Sub-Meta"
-          [component]="newGoal"
+          label="Nueva sub meta"
+          [component]="addGoal"
         />
       }
       <app-action-button

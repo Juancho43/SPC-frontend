@@ -1,0 +1,12 @@
+<div class="filterList">
+  <app-filter-list
+    [filters]="goalStateFilters()"
+    [reset]="true"
+    (currentFilter)="setGoalStateFilter($event)"
+    (resetFilter)="resetGoalStateFilter()"
+  />
+  <app-filter-list
+    [filters]="sortFilters()"
+    (currentFilter)="setFilter($event)"
+  />
+</div>

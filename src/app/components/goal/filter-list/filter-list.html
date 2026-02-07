@@ -1,0 +1,17 @@
+<div class="list">
+  @for (filter of filters(); track $index) {
+    <app-filter-button
+      [icon]="filter.icon"
+      [label]="filter.label"
+      (click)="this.currentFilter.emit(filter.label)"
+    />
+  }
+  @if (reset()) {
+    <app-filter-button
+      icon="filter_alt_off"
+      (click)="this.resetFilter.emit()"
+    />
+  }
+</div>
+
+

@@ -1,0 +1,10 @@
+<mat-chip
+  class="action"
+  [ngClass]="{ selected: selected() }"
+>
+  <mat-icon
+    inline
+    [fontIcon]="icon()"
+  />
+  {{ label() }}
+</mat-chip>

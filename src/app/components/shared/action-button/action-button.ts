@@ -3,6 +3,7 @@ import {MatIcon} from '@angular/material/icon';
 import {Dialog} from '@angular/cdk/dialog';
 import {ComponentType} from '@angular/cdk/portal';
 import {MatChip} from '@angular/material/chips';
+import {DialogManager} from '../../../services/utils/dialog-manager';
 
 @Component({
   selector: 'app-action-button',
@@ -17,9 +18,13 @@ export class ActionButton {
   readonly icon = input.required<string>();
   readonly label = input<string>('');
   readonly component = input.required<ComponentType<any>>();
-  dialog = inject(Dialog);
+  dialog = inject(DialogManager);
 
   open() {
-    this.dialog.open(this.component());
+    this.dialog.openDialog(this.component(),
+      {
+        hasBackdrop:true,
+        backdropClass: 'backdropBackground',
+      });
   }
 }

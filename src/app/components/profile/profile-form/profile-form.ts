@@ -1,4 +1,4 @@
-import {Component, effect, input, linkedSignal, output, signal} from '@angular/core';
+import {Component, input, linkedSignal, output } from '@angular/core';
 import {Profile} from '../../../services/profile/Profile';
 import {Field, form, maxLength, minLength} from '@angular/forms/signals';
 @Component({
@@ -19,4 +19,10 @@ export class ProfileForm {
     maxLength(schemaPath.name, 20, { message: 'El nombre debe ser máximo de 20 caracteres' })
   });
 
+  onSubmit(event: SubmitEvent){
+    event.preventDefault();
+    if(this.profileFormSignal().valid()){
+      this.finalProfile.emit(this.profile());
+    }
+  }
 }

@@ -1,5 +1,4 @@
 import {Component, computed, inject, input, signal} from '@angular/core';
-import {Goal} from '../../../services/goal/Goal';
 import {DecimalPipe, NgClass} from '@angular/common';
 import {
   MatCard,
@@ -15,7 +14,12 @@ import {CompleteGoalComponent} from '../complete-goal/complete-goal';
 import {EditGoal} from '../edit-goal/edit-goal';
 import {CancelGoalComponent} from '../cancel-goal/cancel-goal.component';
 import {CurrentGoal} from '../../../services/goal/current-goal';
-import {NewGoal} from '../new-goal/new-goal';
+import {Goaleable} from '../../../services/goal/Goaleable';
+import {AddGoal} from '../add-goal/add-goal';
+import {FullGoalComponent} from '../full-goal-component/full-goal.component';
+import {Dialog} from '@angular/cdk/dialog';
+import {MatTooltip} from '@angular/material/tooltip';
+import {DialogManager} from '../../../services/utils/dialog-manager';
 
 @Component({
   selector: 'app-goal-component',
@@ -29,45 +33,26 @@ import {NewGoal} from '../new-goal/new-goal';
     DecimalPipe,
     MatCardActions,
     ActionButton,
-    NgClass
+    NgClass,
+    MatTooltip,
   ],
   templateUrl: './goal.html',
   styleUrl: './goal.scss',
 })
 export class GoalComponent {
   private currentGoal = inject(CurrentGoal);
+  addGoal = AddGoal;
+  fullGoal = FullGoalComponent;
   readonly nested = input(0);
-  readonly goal = input.required<Goal>();
-  protected totalPoints = computed(() => {
-    const root = this.goal();
-    const sum = (g?: Goal): number => {
-      if (!g) return 0;
-      let total = g.earnedPoints ?? 0;
-      if (g.goals && g.goals.length) {
-        for (const child of g.goals) {
-          total += sum(child);
-        }
-      }
-      return total;
-    };
-    return sum(root);
-  })
-  protected lostPoints = computed(() => {
-    const root = this.goal();
-    const sum = (g?: Goal): number => {
-      if (!g) return 0;
-      let total = g.penaltyApplied ?? 0;
-      if (g.goals && g.goals.length) {
-        for (const child of g.goals) {
-          total += sum(child);
-        }
-      }
-      return total;
-    };
-    return sum(root);
-  });
+  readonly goal = input.required<Goaleable>();
+ protected totalPoints = computed(() => {
+  return this.currentGoal.totalPoints(this.goal())
+ });
+
+ protected lostPoints = computed(() => {
+    return this.currentGoal.lostPoints(this.goal());
+ });
   show = signal(false);
-  newGoal = NewGoal;
   completeGoal = CompleteGoalComponent;
   editGoal = EditGoal;
   cancelGoal = CancelGoalComponent;
@@ -77,5 +62,12 @@ export class GoalComponent {
   protected select(){
     this.currentGoal.setGoal(this.goal());
   }
+  dialog = inject(DialogManager);
 
+  protected openFullComponent() {
+    this.dialog.openDialog(this.fullGoal,{
+      hasBackdrop:true,
+      backdropClass: 'backdropBackground',
+    });
+  }
 }

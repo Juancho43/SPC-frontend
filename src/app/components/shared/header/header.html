@@ -1,14 +1,23 @@
   <app-profile-component/>
   <div class="header-actions" (mouseenter)="resetGoal()">
-
-  <app-action-button
-    icon="add"
-    label="Add new goal"
-    [component]="newGoal"
-  />
-  <app-action-button
-    icon="edit"
-    label="Edit profile"
-    [component]="editProfile"
-  />
+    <app-action-button
+      icon="add"
+      label="Nueva meta"
+      [component]="addGoal"
+    />
+    <app-action-button
+      icon="edit"
+      label="Editar perfil"
+      [component]="editProfile"
+    />
+    <app-action-button
+      icon="delete"
+      label="Eliminar perfil"
+      [component]="deleteProfile"
+    />
+    <app-action-button
+      icon="menu"
+      label="Cambiar perfil"
+      [component]="profileSwitcher"
+    />
   </div>

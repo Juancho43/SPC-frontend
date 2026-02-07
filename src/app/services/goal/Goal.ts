@@ -1,3 +1,5 @@
+import {Goaleable} from './Goaleable';
+
 export interface Goal {
   id?: string;
   title: string;
@@ -5,8 +7,10 @@ export interface Goal {
   description?: string;
   state?: string;
   profileId?: string;
-  goals?: Goal[],
-  parentGoal?: Goal,
+  type: string;
+  deadline?: Date;
+  goals?: Goaleable[],
+  parentGoal?: Goaleable,
   earnedPoints?: number;
   penaltyApplied?: number;
 }
@@ -17,6 +21,8 @@ export interface CreateGoalRequest{
   state: string;
   profileId: string;
   parentGoalId?: string;
+  type?: string;
+  deadline?: Date;
 }
 export interface GoalUpdateRequest{
   id: string;
@@ -35,4 +41,15 @@ export interface CompleteGoalRequest{
 export interface CancelGoalRequest{
   goalId: string;
   profileId: string;
+}
+export interface ProgressiveGoalRequest{
+  goal: CreateGoalRequest;
+  amount: number;
+  measureUnit: string;
+}
+export interface ProgressiveGoalResponse{
+  id: string;
+  goal: Goaleable;
+  amount: number;
+  unit: string;
 }

@@ -1,0 +1,79 @@
+<form class="progressive-goal-form" (submit)="onSubmit($event)">
+  <legend>Formulario de Meta</legend>
+  <label for="goalName">Nombre:</label>
+  <input type="text" id="goalName" [field]="this.progressiveGoalForm.goal.name" />
+  @if (this.progressiveGoalForm.goal.name().invalid()) {
+    <div class="error-message">
+      @for (error of this.progressiveGoalForm.goal.name().errors(); track $index){
+        <p>{{error.message!}}</p>
+      }
+    </div>
+  }
+  <br/>
+  <label for="goalDescription">Descripción:</label>
+  <textarea id="goalDescription" [field]="this.progressiveGoalForm.goal.description!"></textarea>
+  @if (this.progressiveGoalForm.goal.description!().invalid()) {
+    <div class="error-message">
+      @for (error of this.progressiveGoalForm.goal.description!().errors(); track $index){
+        <p>{{error.message!}}</p>
+      }
+    </div>
+  }
+  <br/>
+  <label for="cost"> Costo Subjetivo:</label>
+  <input type="number" id="cost"  [field]="this.progressiveGoalForm.goal.cost" />
+  @if (this.progressiveGoalForm.goal.cost().invalid()) {
+    <div class="error-message">
+      @for (error of this.progressiveGoalForm.goal.cost().errors(); track $index){
+        <p>{{error.message!}}</p>
+      }
+    </div>
+  }
+  <br>
+  <label for="deadline">Fecha límite: </label>
+  <input type="date" id="deadline" [field]="this.progressiveGoalForm.goal.deadline!" />
+  @if (this.progressiveGoalForm.goal.deadline!().invalid()) {
+    <div class="error-message">
+      @for (error of this.progressiveGoalForm.goal.deadline!().errors(); track $index){
+        <p>{{error.message!}}</p>
+      }
+    </div>
+  }
+  <br/>
+  <label for="type">Tipo:</label>
+  <select [field]="progressiveGoalForm.goal.type!">
+    <option value="ACUMULATIVA">Acumulativa</option>
+    <option value="FRECUENCIA">Frecuencia</option>
+  </select>
+  <br/>
+  <label for="unit">Unidad:</label>
+  <input type="text" id="unit" [field]="this.progressiveGoalForm.measureUnit" />
+  @if (this.progressiveGoalForm.measureUnit().invalid()) {
+    <div class="error-message">
+      @for (error of this.progressiveGoalForm.measureUnit().errors(); track $index){
+        <p>{{error.message!}}</p>
+      }
+    </div>
+  }
+  <br/>
+  <label for="amount">Cantidad</label>
+  <input type="number" id="amount" [field]="this.progressiveGoalForm.amount" >
+  @if (this.progressiveGoalForm.amount().invalid()) {
+    <div class="error-message">
+      @for (error of this.progressiveGoalForm.amount().errors(); track $index){
+        <p>{{error.message!}}</p>
+      }
+    </div>
+  }
+
+  <button
+    type="submit"
+    [disabled]="this.progressiveGoalForm().invalid()"
+  >
+    @if (goalToEdit()!){
+      Actualizar meta
+    } @else {
+      Crear meta
+    }
+  </button>
+</form>

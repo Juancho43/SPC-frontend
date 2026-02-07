@@ -1,0 +1,56 @@
+@let goal = this.goal();
+@if (goal) {
+  <div
+    class="goal"
+    [ngClass]="[
+    goal.state == 'COMPLETADA' ? 'completed-goal' : '',
+    goal.state == 'ABANDONADA' ? 'abandoned-goal' : '',
+  ]"
+  >
+    <h3>{{goal.goal.title}}</h3>
+    <p>{{goal.goal.description}}</p>
+
+   @if (goal.type !== 'BASICA'){
+    <app-progressive-goal-component/>
+
+  }
+
+    @if (goal.state == 'COMPLETADA')
+    {
+      <br>
+      <p>Puntos ganados: {{goal.goal.earnedPoints}}</p>
+      @if (goal.goal.goals?.length! > 0) {
+        <p>
+          Puntos totales:
+          {{ this.totalPoints()}}
+        </p>
+      }
+    }
+    @if (goal.state == 'ABANDONADA')
+    {
+      <br>
+      <p>Puntos perdidos: {{goal.goal.penaltyApplied}}</p>
+      @if (goal.goal.goals?.length! > 0) {
+        <p>
+          Puntos perdidos totales:
+          {{this.lostPoints()}}
+        </p>
+      }
+    }
+
+    @for (subgoal of goal.goal.goals; track $index) {
+      <app-sub-goal
+        [goal]="subgoal"
+      />
+    }
+    <mat-chip>
+      {{goal.type}}
+    </mat-chip>
+    <mat-chip class="goal-state">
+      {{goal.state}}
+    </mat-chip>
+    <mat-chip class="goal-cost">
+      Costo: {{goal.goal.cost | number}}
+    </mat-chip>
+  </div>
+}

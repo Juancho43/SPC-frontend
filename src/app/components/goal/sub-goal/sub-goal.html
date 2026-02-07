@@ -1,0 +1,23 @@
+@let goal = this.goal();
+<div class="subgoal">
+  <h3>{{goal.goal.title}}</h3>
+  <p>{{goal.goal.description}}</p>
+  @for (subgoal of goal.goal.goals; track $index) {
+    <app-sub-goal
+      [goal]="subgoal"
+    />
+  }
+  @if (goal.type !== 'BASICA'){
+    <app-progressive-goal-component/>
+
+  }
+  <mat-chip>
+    {{goal.type}}
+  </mat-chip>
+  <mat-chip class="goal-state">
+    {{goal.state}}
+  </mat-chip>
+  <mat-chip class="goal-cost">
+    Costo: {{goal.goal.cost | number}}
+  </mat-chip>
+</div>

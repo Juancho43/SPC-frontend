@@ -1,0 +1,7 @@
+@use '../../goal/goal-form/goal-form' as *;
+.progressive-goal-form {
+  @extend .goal-form;
+  max-height: 70dvh;
+  overflow-y: scroll;
+  // Additional styles specific to progressive-goal-form can be added here
+}

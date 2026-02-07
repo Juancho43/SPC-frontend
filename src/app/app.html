@@ -3,22 +3,28 @@
   (click)="this.reload()"
   />
 } @else{
-  <div class="content">
+  <div class="body">
     @if (this.profile()?.id) {
-      <header
-        class="header"
-      >
+      <header class="header">
         <app-header/>
       </header>
-      @for (goal of this.profile()!.goals!; track $index){
-        <app-goal-component
-          [goal]="goal"
-        />
-      }
+      <app-filter/>
+      <div class="content">
+        @let goals = this.goals();
+        @if (goals.length > 0) {
+          @for (goal of goals; track $index){
+            <app-goal-component
+              [goal]="goal"
+            />
+          }
+        }
+      </div>
     } @else {
-      <app-new-profile-component
+      <app-profile-switcher
         class="center"
       />
+
+
     }
   </div>
 }

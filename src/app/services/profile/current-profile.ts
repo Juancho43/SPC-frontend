@@ -1,40 +1,30 @@
-import {computed, effect, inject, Injectable, NgZone, signal} from '@angular/core';
+import { inject, Injectable, linkedSignal, signal} from '@angular/core';
 import {Profile} from './Profile';
 import {GetProfile} from './get-profile';
 import {rxResource} from '@angular/core/rxjs-interop';
-import {Localstorage} from '../utils/localstorage';
-import {BackendHealth} from '../utils/backend-health.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CurrentProfile{
-  private health = inject(BackendHealth);
   private getProfileService = inject(GetProfile);
-  private localstorage = inject(Localstorage);
-
-
-  private userIdQuery =  rxResource({
-
-    stream :  () =>  this.localstorage.get('userId'),
-  })
+  private currentProfileId = signal<string>('-');
 
   private profileQuery=  rxResource({
-    params: () => ({id:this.userIdQuery.value()?.data!}),
+    params: () => ({id:this.currentProfileId()}),
     stream :  ({params}) =>  this.getProfileService.getProfile(params.id),
   })
-  private profile = computed<Profile | undefined>(() => {
-    return this.profileQuery.isLoading() ? undefined : this.profileQuery.value();
+  private profile = linkedSignal<Profile | undefined>(() => {
+    return (this.profileQuery.isLoading() && this.profileQuery.error() )? undefined : this.profileQuery.value();
   })
-  constructor() {
-  }
   reload(){
-
-    this.userIdQuery.reload();
-  this.profileQuery.reload();
+    this.profileQuery.reload();
   }
-
   getProfile() {
     return this.profile;
   }
+  setProfile(id: string){
+    this.currentProfileId.set(id);
+  }
+
 }

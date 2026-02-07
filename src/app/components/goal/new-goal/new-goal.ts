@@ -22,6 +22,7 @@ export class NewGoal {
   createGoal(goal: Goal){
     goal.profileId = this.profile.getProfile()()?.id!;
     const request = {
+      deadline: goal.deadline,
       name: goal.title,
       description: goal.description,
       cost: goal.cost,

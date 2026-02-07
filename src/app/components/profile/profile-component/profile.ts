@@ -1,11 +1,11 @@
 import {Component, inject} from '@angular/core';
-import {MatProgressSpinner} from '@angular/material/progress-spinner';
 import {CurrentProfile} from '../../../services/profile/current-profile';
+import {ProfileSwitcher} from '../profile-switcher/profile-switcher';
 
 @Component({
   selector: 'app-profile-component',
   imports: [
-    MatProgressSpinner
+    ProfileSwitcher
   ],
   templateUrl: './profile.html',
   styleUrl: './profile.scss',

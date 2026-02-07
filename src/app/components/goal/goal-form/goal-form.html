@@ -1,4 +1,4 @@
-<form class="goal-form">
+<form class="goal-form" (submit)="onSubmit($event)">
   <legend>Formulario de Meta</legend>
   <label for="goalName">Nombre:</label>
   <input type="text" id="goalName" [field]="this.goalSignalForm.title" />
@@ -9,7 +9,7 @@
       }
     </div>
   }
-  <br /><br />
+  <br />
   <label for="goalDescription">Descripción:</label>
   <textarea id="goalDescription" [field]="this.goalSignalForm.description!"></textarea>
   @if (this.goalSignalForm.description!().invalid()) {
@@ -19,8 +19,8 @@
       }
     </div>
   }
-  <br /><br />
-  <label for="cost"> Costo Subjetivo:</label>
+  <br />
+  <label for="cost">Costo Subjetivo:</label>
   <input type="number" id="cost"  [field]="this.goalSignalForm.cost" />
   @if (this.goalSignalForm.cost().invalid()) {
     <div class="error-message">
@@ -29,9 +29,18 @@
       }
     </div>
   }
+  <br />
+  <label for="deadline">Fecha límite: </label>
+  <input type="date" id="deadline" [field]="this.goalSignalForm.deadline!" />
+  @if (this.goalSignalForm.deadline!().invalid()) {
+    <div class="error-message">
+      @for (error of this.goalSignalForm.deadline!().errors(); track $index){
+        <p>{{error.message!}}</p>
+      }
+    </div>
+  }
   <button
     type="submit"
-    (click)="finalGoal.emit(this.goal())"
     [disabled]="this.goalSignalForm().invalid()"
   >
     @if (goalToEdit()!){

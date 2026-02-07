@@ -10,7 +10,7 @@ import {ErrorMessageNotification} from '../utils/error-message-notification';
   providedIn: 'root'
 })
 export class NewGoalRequest {
- private http = inject(HttpClient);
+  private http = inject(HttpClient);
 
   private notification = inject(SuccessMessageNotification);
   private errorNotification = inject(ErrorMessageNotification);
